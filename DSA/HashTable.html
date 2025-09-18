@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hash Table Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Hash Table Code (Java)</h2>
+            <pre class="code">
+import java.util.Hashtable;
+
+public class HashTableExample {
+    public static void main(String[] args) {
+        Hashtable<String, Integer> table = new Hashtable<>();
+
+        table.put("A", 1);
+        table.put("B", 2);
+        table.put("C", 3);
+        System.out.println("Table: " + table);
+
+        int value = table.get("B");
+        System.out.println("Value for key B: " + value);
+
+        table.remove("A");
+        System.out.println("Table after removal: " + table);
+    }
+}
+            </pre>
+            <div class="output">
+                <h4>Output:</h4>
+                <p>
+                    Table: {C=3, B=2, A=1}<br>
+                    Value for key B: 2<br>
+                    Table after removal: {C=3, B=2}
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>Hash Table Animation</h2>
+            <div class="animation-container" id="hash-table-container" style="flex-direction: column; align-items: flex-start;">
+            </div>
+            <div class="controls">
+                <input type="text" id="hash-input" placeholder="Enter a key">
+                <button onclick="hashAnimation()">Hash It</button>
+                <button class="reset" onclick="resetTable()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Hash Table in DSA -->
+        <section class="info-section">
+            <h2>What is a Hash Table in DSA?</h2>
+            <p>A hash table is a data structure that stores key-value pairs. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. This makes accessing data very fast, close to O(1) on average.</p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity (Average):</strong> Search: O(1), Insert: O(1), Delete: O(1).</p>
+            <p><strong>Time Complexity (Worst):</strong> Search: O(n), Insert: O(n), Delete: O(n).</p>
+            <p><strong>Space Complexity:</strong> O(n) for storing the elements.</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About Hash Table</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/watch?v=shs0KM3wKv8" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const tableContainer = document.getElementById('hash-table-container');
+        const tableSize = 10;
+
+        function createTable() {
+            tableContainer.innerHTML = '';
+            for (let i = 0; i < tableSize; i++) {
+                const cell = document.createElement('div');
+                cell.classList.add('bar');
+                cell.style.width = '80px';
+                cell.style.height = '30px';
+                cell.innerText = `Index ${i}`;
+                tableContainer.appendChild(cell);
+            }
+        }
+
+        function hashFunction(key) {
+            let hash = 0;
+            for (let i = 0; i < key.length; i++) {
+                hash += key.charCodeAt(i);
+            }
+            return hash % tableSize;
+        }
+
+        async function hashAnimation() {
+            const key = document.getElementById('hash-input').value;
+            if (!key) return;
+
+            const index = hashFunction(key);
+            const cells = document.querySelectorAll('#hash-table-container .bar');
+
+            cells.forEach(cell => cell.style.backgroundColor = '#4CAF50');
+
+            cells[index].style.backgroundColor = 'red';
+            await new Promise(resolve => setTimeout(resolve, 500));
+            cells[index].innerText = `Key: ${key}`;
+        }
+
+        function resetTable() {
+            createTable();
+        }
+
+        window.onload = createTable;
+    </script>
+</body>
+</html>

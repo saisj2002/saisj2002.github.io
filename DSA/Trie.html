@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trie Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        .trie-node {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+        }
+        .trie-edge {
+            position: absolute;
+            height: 2px;
+            background-color: #ccc;
+            transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Trie Code (Java)</h2>
+            <pre class="code">
+class TrieNode {
+    TrieNode[] children = new TrieNode[26];
+    boolean isEndOfWord;
+    TrieNode() {
+        isEndOfWord = false;
+        for (int i = 0; i < 26; i++)
+            children[i] = null;
+    }
+};
+
+class Trie {
+    static TrieNode root;
+    static void insert(String key) {
+        TrieNode pCrawl = root;
+        for (int i = 0; i < key.length(); i++) {
+            int index = key.charAt(i) - 'a';
+            if (pCrawl.children[index] == null)
+                pCrawl.children[index] = new TrieNode();
+            pCrawl = pCrawl.children[index];
+        }
+        pCrawl.isEndOfWord = true;
+    }
+}
+            </pre>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>Trie Animation</h2>
+            <div class="animation-container" id="trie-container" style="position: relative; height: 400px;">
+            </div>
+            <div class="controls">
+                <input type="text" id="trie-input" placeholder="Enter a word">
+                <button onclick="insertWord()">Insert</button>
+                <button class="reset" onclick="resetTrie()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Trie in DSA -->
+        <section class="info-section">
+            <h2>What is a Trie in DSA?</h2>
+            <p>A Trie, also known as a prefix tree, is a tree-like data structure that proves to be very efficient for solving problems related to strings. It is used to store a set of strings and allows for fast retrieval operations. Each node in the trie represents a single character of a string.</p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity:</strong> Insert: O(L), Search: O(L), where L is the length of the word.</p>
+            <p><strong>Space Complexity:</strong> O(ALPHABET_SIZE * L * N), where N is the number of words.</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About Trie</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/watch?v=CX777rfuZtM" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const trieContainer = document.getElementById('trie-container');
+        let trieRoot = { children: {}, isEndOfWord: false, x: 200, y: 20 };
+
+        function drawTrie() {
+            trieContainer.innerHTML = '';
+            drawNode(trieRoot, 'root');
+        }
+
+        function drawNode(node, char) {
+            const el = document.createElement('div');
+            el.classList.add('trie-node');
+            el.innerText = char;
+            el.style.left = `${node.x}px`;
+            el.style.top = `${node.y}px`;
+            trieContainer.appendChild(el);
+
+            let childIndex = 0;
+            for (const childChar in node.children) {
+                const childNode = node.children[childChar];
+                childNode.x = node.x + (childIndex * 60) - (Object.keys(node.children).length - 1) * 30;
+                childNode.y = node.y + 60;
+
+                const edge = document.createElement('div');
+                edge.classList.add('trie-edge');
+                const dx = childNode.x - node.x;
+                const dy = childNode.y - node.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                edge.style.width = `${dist}px`;
+                edge.style.left = `${node.x + 15}px`;
+                edge.style.top = `${node.y + 15}px`;
+                edge.style.transform = `rotate(${angle}deg)`;
+                trieContainer.appendChild(edge);
+
+                drawNode(childNode, childChar);
+                childIndex++;
+            }
+        }
+
+        function insertWord() {
+            const word = document.getElementById('trie-input').value.toLowerCase();
+            if (!word) return;
+
+            let currentNode = trieRoot;
+            for (const char of word) {
+                if (!currentNode.children[char]) {
+                    currentNode.children[char] = { children: {}, isEndOfWord: false };
+                }
+                currentNode = currentNode.children[char];
+            }
+            currentNode.isEndOfWord = true;
+            drawTrie();
+        }
+
+        function resetTrie() {
+            trieRoot = { children: {}, isEndOfWord: false, x: 200, y: 20 };
+            drawTrie();
+        }
+
+        window.onload = drawTrie;
+    </script>
+</body>
+</html>

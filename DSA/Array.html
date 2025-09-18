@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Array Code (Java)</h2>
+            <pre class="code">
+public class ArrayExample {
+    public static void main(String[] args) {
+        // Declare and initialize an array
+        int[] numbers = {10, 20, 30, 40, 50};
+
+        // Access and print elements
+        System.out.println("Element at index 0: " + numbers[0]);
+        System.out.println("Element at index 2: " + numbers[2]);
+
+        // Change an element
+        numbers[1] = 25;
+        System.out.println("New element at index 1: " + numbers[1]);
+    }
+}
+            </pre>
+            <div class="output">
+                <h4>Output:</h4>
+                <p>
+                    Element at index 0: 10<br>
+                    Element at index 2: 30<br>
+                    New element at index 1: 25
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>Array Animation</h2>
+            <div class="animation-container">
+                <div id="bars" class="container"></div>
+            </div>
+            <div class="controls">
+                <button onclick="startAnimation()">Start Array Access</button>
+                <button class="reset" onclick="resetBars()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Array in DSA -->
+        <section class="info-section">
+            <h2>What is an Array in DSA?</h2>
+            <p>An array is a sequential collection of elements of the same data type and stores data elements in a continuous memory location. This makes it efficient to access elements by their index.</p>
+            <p>Arrays are one of the most fundamental data structures in computer science. They are used to store lists of items and are the foundation for many other complex data structures.</p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity:</strong> Access: O(1), Search: O(n), Insertion: O(n), Deletion: O(n).</p>
+            <p><strong>Space Complexity:</strong> O(n) to store the elements of the array.</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About Array</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/watch?v=VVZTVHuVSqw" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let array = [10, 20, 30, 40, 50];
+
+        const barsContainer = document.getElementById('bars');
+
+        function createBars() {
+            barsContainer.innerHTML = '';
+            barsContainer.style.display = 'flex';
+            barsContainer.style.alignItems = 'flex-end';
+            barsContainer.style.justifyContent = 'space-evenly';
+            barsContainer.style.height = '100%';
+
+            array.forEach((value, index) => {
+                const bar = document.createElement('div');
+                bar.classList.add('bar');
+                bar.style.height = `${value * 5}px`;
+                bar.innerText = `[${index}]`;
+                bar.style.color = "white";
+                barsContainer.appendChild(bar);
+            });
+        }
+
+        async function startAnimation() {
+            const bars = document.querySelectorAll('.bar');
+            for(let i=0; i<bars.length; i++) {
+                bars[i].style.backgroundColor = 'red';
+                await new Promise(resolve => setTimeout(resolve, 500));
+                bars[i].style.backgroundColor = '#4CAF50';
+            }
+        }
+
+        function resetBars() {
+            array = [10, 20, 30, 40, 50];
+            createBars();
+        }
+
+        window.onload = createBars;
+    </script>
+</body>
+</html>

@@ -5,77 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DSA and About Me</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="DSA/style.css">
     <style>
-        body { 
-            font-family: 'Montserrat', sans-serif; 
-            margin: 0; 
-            padding: 0;
-            background: linear-gradient(to right, #0e0e0e, #2e2e2e); /* Matte black gradient */
-            color: white;
-        }
-
-        nav { 
-            background-color: orangered; 
-            padding: 10px 20px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; /* Align items vertically */
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Materialistic shadow */
-        }
-
-        nav ul { 
-            list-style-type: none; 
-            padding: 0; 
-            margin: 0; 
-            display: flex; 
-            gap: 15px; /* Reduce gap between menu items */
-        }
-
-        nav ul li a { 
-            color: white; 
-            text-decoration: none; 
-            font-weight: 600; /* Semi-bold */
-            padding: 10px 15px; 
-            transition: background-color 0.3s ease, transform 0.3s ease; 
-            border-radius: 5px;
-        }
-
-        nav ul li a:hover { 
-            background-color: #555; 
-            transform: scale(1.1); 
-        }
-
-        .social-icons { 
-            display: flex; 
-            gap: 15px; 
-        }
-
-        .social-icons a {
-            color: white;
-            font-size: 1.5rem; /* Adjust size of icons */
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-
-        .social-icons a:hover {
-            color: #555; 
-            transform: scale(1.2);
-        }
-
-        section { 
-            padding: 20px; 
-        }
-
-        .header-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .header-section h2 {
-            margin: 0;
-        }
-
         table {
               width: 100%;
               border-collapse: collapse;
@@ -109,20 +40,6 @@
         table tbody tr:hover {
               background-color: #54a1d86d;
               color: #000000;
-        }
-
-        button { 
-            padding: 10px 20px; 
-            background-color: #007bff; 
-            color: white; 
-            border: none; 
-            cursor: pointer; 
-            transition: background-color 0.3s ease;
-            border-radius: 5px;
-        }
-
-        button:hover { 
-            background-color: #0056b3; 
         }
 
         #searchBar {
@@ -168,126 +85,126 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>Array</td>
+                    <td><a href="DSA/Array.html" style="color: white;">Array</a></td>
                     <td>A linear data structure that holds elements of the same type in contiguous memory.</td>
                     <td>O(1)</td>
                     <td>O(n)</td>
                     <td>O(n)</td>
                 </tr>
                 <tr>
-                    <td>Linked List</td>
+                    <td><a href="DSA/LinkedList.html" style="color: white;">Linked List</a></td>
                     <td>A linear data structure where elements are stored in nodes.</td>
                     <td>O(1)</td>
                     <td>O(n)</td>
                     <td>O(n)</td>
                 </tr>
                 <tr>
-                    <td>Stack</td>
+                    <td><a href="DSA/Stack.html" style="color: white;">Stack</a></td>
                     <td>A data structure following Last In, First Out (LIFO) principle.</td>
                     <td>O(1)</td>
                     <td>O(n)</td>
                     <td>O(n)</td>
                 </tr>
                 <tr>
-                    <td>Queue</td>
+                    <td><a href="DSA/Queue.html" style="color: white;">Queue</a></td>
                     <td>A data structure following First In, First Out (FIFO) principle.</td>
                     <td>O(1)</td>
                     <td>O(n)</td>
                     <td>O(n)</td>
                 </tr>
                 <tr>
-                    <td>Hash Table</td>
+                    <td><a href="DSA/HashTable.html" style="color: white;">Hash Table</a></td>
                     <td>A structure that stores key-value pairs using a hash function.</td>
                     <td>O(1)</td>
                     <td>O(1)</td>
                     <td>O(n)</td>
                 </tr>
                 <tr>
-                    <td>Binary Search Tree (BST)</td>
+                    <td><a href="DSA/BinarySearchTree.html" style="color: white;">Binary Search Tree (BST)</a></td>
                     <td>A tree where each node has at most two children, left smaller, right larger.</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                     <td>O(n)</td>
                 </tr>
                 <tr>
-                    <td>Heap</td>
+                    <td><a href="DSA/Heap.html" style="color: white;">Heap</a></td>
                     <td>A special tree-based data structure that satisfies the heap property.</td>
                     <td>O(1)</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                 </tr>
                 <tr>
-                    <td>Graph</td>
+                    <td><a href="DSA/Graph.html" style="color: white;">Graph</a></td>
                     <td>A structure of vertices connected by edges.</td>
                     <td>Depends on algorithm</td>
                     <td>Depends on algorithm</td>
                     <td>Depends on algorithm</td>
                 </tr>
                 <tr>
-                    <td>Trie</td>
+                    <td><a href="DSA/Trie.html" style="color: white;">Trie</a></td>
                     <td>A tree-like data structure used for storing a dynamic set of strings, typically used for fast searching.</td>
                     <td>O(1)</td>
                     <td>O(n)</td>
                     <td>O(n)</td>
                 </tr>
                 <tr>
-                    <td>Binary Heap</td>
+                    <td><a href="DSA/BinaryHeap.html" style="color: white;">Binary Heap</a></td>
                     <td>A complete binary tree that satisfies the heap property.</td>
                     <td>O(1)</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                 </tr>
                 <tr>
-                    <td>Segment Tree</td>
+                    <td><a href="DSA/SegmentTree.html" style="color: white;">Segment Tree</a></td>
                     <td>A binary tree used for storing intervals or segments. It allows querying sums or other operations.</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                 </tr>
                 <tr>
-                    <td>AVL Tree</td>
+                    <td><a href="DSA/AVLTree.html" style="color: white;">AVL Tree</a></td>
                     <td>A self-balancing binary search tree where the difference in heights of left and right subtrees is at most 1.</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                 </tr>
                 <tr>
-                    <td>B-Tree</td>
+                    <td><a href="DSA/BTree.html" style="color: white;">B-Tree</a></td>
                     <td>A self-balancing tree data structure that maintains sorted data and allows search, insert, delete in logarithmic time.</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                     <td>O(log n)</td>
                 </tr>
                 <tr>
-                    <td>Floyd-Warshall Algorithm</td>
+                    <td><a href="DSA/FloydWarshallAlgorithm.html" style="color: white;">Floyd-Warshall Algorithm</a></td>
                     <td>An algorithm for finding the shortest paths in a weighted graph with positive or negative edge weights.</td>
                     <td>O(n^3)</td>
                     <td>O(n^3)</td>
                     <td>O(n^3)</td>
                 </tr>
                 <tr>
-                    <td>Dijkstra's Algorithm</td>
+                    <td><a href="DSA/DijkstrasAlgorithm.html" style="color: white;">Dijkstra's Algorithm</a></td>
                     <td>An algorithm for finding the shortest paths between nodes in a graph.</td>
                     <td>O(V^2)</td>
                     <td>O(V^2)</td>
                     <td>O(V^2)</td>
                 </tr>
                 <tr>
-                    <td>Topological Sorting</td>
+                    <td><a href="DSA/TopologicalSorting.html" style="color: white;">Topological Sorting</a></td>
                     <td>A linear ordering of vertices in a directed graph where for every directed edge u → v, vertex u comes before v.</td>
                     <td>O(V + E)</td>
                     <td>O(V + E)</td>
                     <td>O(V + E)</td>
                 </tr>
                 <tr>
-                    <td>Knapsack Problem</td>
+                    <td><a href="DSA/KnapsackProblem.html" style="color: white;">Knapsack Problem</a></td>
                     <td>A problem in combinatorial optimization where we try to pack the most valuable items into a knapsack.</td>
                     <td>O(nW)</td>
                     <td>O(nW)</td>
                     <td>O(nW)</td>
                 </tr>
                 <tr>
-                    <td>Dynamic Programming</td>
+                    <td><a href="DSA/DynamicProgramming.html" style="color: white;">Dynamic Programming</a></td>
                     <td>A method for solving complex problems by breaking them down into simpler subproblems and solving each subproblem only once.</td>
                     <td>Varies</td>
                     <td>Varies</td>

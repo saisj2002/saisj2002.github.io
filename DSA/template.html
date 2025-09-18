@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[CONCEPT_NAME] Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>[CONCEPT_NAME] Code (Java)</h2>
+            <pre class="code">
+[CONCEPT_CODE]
+            </pre>
+            <div class="output">
+                <h4>Output:</h4>
+                <p>[CONCEPT_OUTPUT]</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>[CONCEPT_NAME] Animation</h2>
+            <div class="animation-container">
+                <div id="bars" class="container"></div>
+            </div>
+            <div class="controls">
+                <button onclick="startAnimation()">Start [CONCEPT_NAME]</button>
+                <button class="reset" onclick="resetBars()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: [CONCEPT_NAME] in DSA -->
+        <section class="info-section">
+            <h2>What is [CONCEPT_NAME] in DSA?</h2>
+            <p>[CONCEPT_INFO]</p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity:</strong> [TIME_COMPLEXITY]</p>
+            <p><strong>Space Complexity:</strong> [SPACE_COMPLEXITY]</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About [CONCEPT_NAME]</h2>
+            <div class="youtube-link">
+                <h4><a href="[YOUTUBE_LINK]" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let array = [RESET_ARRAY];
+
+        const barsContainer = document.getElementById('bars');
+
+        function createBars() {
+            barsContainer.innerHTML = '';
+            barsContainer.style.display = 'flex';
+            barsContainer.style.alignItems = 'flex-end';
+            barsContainer.style.justifyContent = 'space-evenly';
+            barsContainer.style.height = '100%';
+
+            array.forEach(value => {
+                const bar = document.createElement('div');
+                bar.classList.add('bar');
+                bar.style.height = `${value * 5}px`;
+                barsContainer.appendChild(bar);
+            });
+        }
+
+        function startAnimation() {
+            [CONCEPT_ANIMATION_SCRIPT]
+        }
+
+        function resetBars() {
+            array = [RESET_ARRAY];
+            createBars();
+        }
+
+        window.onload = createBars;
+    </script>
+</body>
+</html>

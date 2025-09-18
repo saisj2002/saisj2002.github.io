@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked List Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Linked List Code (Java)</h2>
+            <pre class="code">
+import java.util.LinkedList;
+
+public class LinkedListExample {
+    public static void main(String[] args) {
+        LinkedList<String> list = new LinkedList<>();
+        list.add("A");
+        list.add("B");
+        list.add("C");
+        System.out.println(list);
+
+        list.addFirst("Start");
+        list.addLast("End");
+        System.out.println(list);
+
+        list.remove("B");
+        System.out.println(list);
+    }
+}
+            </pre>
+            <div class="output">
+                <h4>Output:</h4>
+                <p>
+                    [A, B, C]<br>
+                    [Start, A, B, C, End]<br>
+                    [Start, A, C, End]
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>Linked List Animation</h2>
+            <div class="animation-container" id="linked-list-container" style="flex-direction: column; align-items: flex-start;">
+            </div>
+            <div class="controls">
+                <button onclick="startAnimation()">Add Node</button>
+                <button class="reset" onclick="resetBars()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Linked List in DSA -->
+        <section class="info-section">
+            <h2>What is a Linked List in DSA?</h2>
+            <p>A linked list is a linear data structure where elements are not stored at contiguous memory locations. The elements in a linked list are linked using pointers. Each element of a list is called a node, and each node has two fields: one for data and one for the address of the next node.</p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity:</strong> Access: O(n), Search: O(n), Insertion: O(1), Deletion: O(1) (if you have a reference to the node).</p>
+            <p><strong>Space Complexity:</strong> O(n) for storing the list elements.</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About Linked List</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/watch?v=njTh_OwMljA" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const listContainer = document.getElementById('linked-list-container');
+        let nodeCount = 0;
+
+        function createNode(value) {
+            const node = document.createElement('div');
+            node.classList.add('node');
+            node.style.padding = '10px';
+            node.style.border = '1px solid white';
+            node.style.borderRadius = '5px';
+            node.style.margin = '5px';
+            node.innerText = value;
+
+            if(nodeCount > 0) {
+                const arrow = document.createElement('div');
+                arrow.innerText = '->';
+                arrow.style.margin = '5px';
+                listContainer.appendChild(arrow);
+            }
+            listContainer.appendChild(node);
+            nodeCount++;
+        }
+
+        function startAnimation() {
+           createNode(`Node ${nodeCount + 1}`);
+        }
+
+        function resetBars() {
+            listContainer.innerHTML = '';
+            nodeCount = 0;
+        }
+
+        window.onload = resetBars;
+    </script>
+</body>
+</html>

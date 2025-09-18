@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heap Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        .node {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+        }
+        .edge {
+            position: absolute;
+            height: 2px;
+            background-color: #ccc;
+            transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Max Heap Code (Java)</h2>
+            <pre class="code">
+import java.util.PriorityQueue;
+import java.util.Collections;
+
+public class MaxHeapExample {
+    public static void main(String[] args) {
+        // A max heap can be implemented using a PriorityQueue with a reverse order comparator
+        PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
+
+        maxHeap.add(10);
+        maxHeap.add(30);
+        maxHeap.add(20);
+        maxHeap.add(5);
+
+        System.out.println("Max Heap: " + maxHeap);
+
+        int max = maxHeap.poll();
+        System.out.println("Removed max element: " + max);
+        System.out.println("Max Heap after removal: " + maxHeap);
+    }
+}
+            </pre>
+            <div class="output">
+                <h4>Output:</h4>
+                <p>
+                    Max Heap: [30, 10, 20, 5]<br>
+                    Removed max element: 30<br>
+                    Max Heap after removal: [20, 10, 5]
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>Heap Animation</h2>
+            <div class="animation-container" id="heap-container" style="position: relative; height: 400px;">
+            </div>
+            <div class="controls">
+                <input type="number" id="heap-input" placeholder="Enter a number">
+                <button onclick="insertNode()">Insert</button>
+                <button class="reset" onclick="resetHeap()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Heap in DSA -->
+        <section class="info-section">
+            <h2>What is a Heap in DSA?</h2>
+            <p>A Heap is a special Tree-based data structure in which the tree is a complete binary tree. Heaps are of two types:
+                <br>• <strong>Max-Heap:</strong> In a Max-Heap the key present at the root node must be greatest among the keys present at all of it’s children. The same property must be true for all sub-trees in that Binary Tree.
+                <br>• <strong>Min-Heap:</strong> In a Min-Heap the key present at the root node must be minimum among the keys present at all of it’s children. The same property must be true for all sub-trees in that Binary Tree.
+            </p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity:</strong> Insert: O(log n), Delete: O(log n), Get Max/Min: O(1).</p>
+            <p><strong>Space Complexity:</strong> O(n).</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About Heap</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/watch?v=NEtwJASLU8Q" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const heapContainer = document.getElementById('heap-container');
+        let heap = [];
+
+        function drawHeap() {
+            heapContainer.innerHTML = '';
+            for (let i = 0; i < heap.length; i++) {
+                const level = Math.floor(Math.log2(i + 1));
+                const indexInLevel = i - (Math.pow(2, level) - 1);
+                const x = (window.innerWidth / 2) + (indexInLevel - Math.pow(2, level) / 2) * 60;
+                const y = 50 + level * 60;
+
+                const node = document.createElement('div');
+                node.classList.add('node');
+                node.innerText = heap[i];
+                node.style.left = `${x}px`;
+                node.style.top = `${y}px`;
+                heapContainer.appendChild(node);
+
+                if (i > 0) {
+                    const parentIndex = Math.floor((i - 1) / 2);
+                    const parentLevel = Math.floor(Math.log2(parentIndex + 1));
+                    const parentIndexInLevel = parentIndex - (Math.pow(2, parentLevel) - 1);
+                    const parentX = (window.innerWidth / 2) + (parentIndexInLevel - Math.pow(2, parentLevel) / 2) * 60;
+                    const parentY = 50 + parentLevel * 60;
+
+                    const edge = document.createElement('div');
+                    edge.classList.add('edge');
+                    const dx = x - parentX;
+                    const dy = y - parentY;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                    edge.style.width = `${dist}px`;
+                    edge.style.left = `${parentX + 20}px`;
+                    edge.style.top = `${parentY + 20}px`;
+                    edge.style.transform = `rotate(${angle}deg)`;
+                    heapContainer.insertBefore(edge, heapContainer.firstChild);
+                }
+            }
+        }
+
+        function insertNode() {
+            const value = parseInt(document.getElementById('heap-input').value);
+            if (isNaN(value)) return;
+
+            heap.push(value);
+            let i = heap.length - 1;
+            while (i > 0 && heap[Math.floor((i - 1) / 2)] < heap[i]) {
+                [heap[i], heap[Math.floor((i - 1) / 2)]] = [heap[Math.floor((i - 1) / 2)], heap[i]];
+                i = Math.floor((i - 1) / 2);
+            }
+            drawHeap();
+        }
+
+        function resetHeap() {
+            heap = [];
+            drawHeap();
+        }
+
+        window.onload = resetHeap;
+    </script>
+</body>
+</html>

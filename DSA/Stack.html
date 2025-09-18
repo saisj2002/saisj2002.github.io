@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Stack Code (Java)</h2>
+            <pre class="code">
+import java.util.Stack;
+
+public class StackExample {
+    public static void main(String[] args) {
+        Stack<Integer> stack = new Stack<>();
+
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+        System.out.println("Stack: " + stack);
+
+        int popped = stack.pop();
+        System.out.println("Popped: " + popped);
+        System.out.println("Stack after pop: " + stack);
+    }
+}
+            </pre>
+            <div class="output">
+                <h4>Output:</h4>
+                <p>
+                    Stack: [10, 20, 30]<br>
+                    Popped: 30<br>
+                    Stack after pop: [10, 20]
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>Stack Animation</h2>
+            <div class="animation-container" id="stack-container" style="flex-direction: column-reverse; align-items: center;">
+            </div>
+            <div class="controls">
+                <button onclick="pushAnimation()">Push</button>
+                <button onclick="popAnimation()">Pop</button>
+                <button class="reset" onclick="resetStack()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Stack in DSA -->
+        <section class="info-section">
+            <h2>What is a Stack in DSA?</h2>
+            <p>A stack is a linear data structure that follows the LIFO (Last-In, First-Out) principle. This means the last element added to the stack will be the first one to be removed. Think of it like a stack of plates.</p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity:</strong> Push: O(1), Pop: O(1), Peek: O(1), Search: O(n).</p>
+            <p><strong>Space Complexity:</strong> O(n) for storing the stack elements.</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About Stack</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/watch?v=KInG04mAjO0" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const stackContainer = document.getElementById('stack-container');
+        let stack = [];
+        let elementCount = 0;
+
+        function pushAnimation() {
+            elementCount++;
+            const element = document.createElement('div');
+            element.classList.add('bar');
+            element.style.width = '50px';
+            element.style.height = '30px';
+            element.innerText = elementCount;
+            stack.push(element);
+            stackContainer.appendChild(element);
+        }
+
+        function popAnimation() {
+            if(stack.length > 0) {
+                const element = stack.pop();
+                stackContainer.removeChild(element);
+            }
+        }
+
+        function resetStack() {
+            stackContainer.innerHTML = '';
+            stack = [];
+            elementCount = 0;
+        }
+
+        window.onload = resetStack;
+    </script>
+</body>
+</html>

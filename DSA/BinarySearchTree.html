@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Search Tree Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        .node {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+        }
+        .edge {
+            position: absolute;
+            height: 2px;
+            background-color: #ccc;
+            transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Binary Search Tree Code (Java)</h2>
+            <pre class="code">
+class Node {
+    int key;
+    Node left, right;
+
+    public Node(int item) {
+        key = item;
+        left = right = null;
+    }
+}
+
+class BinarySearchTree {
+    Node root;
+
+    BinarySearchTree() {
+        root = null;
+    }
+
+    void insert(int key) {
+       root = insertRec(root, key);
+    }
+
+    Node insertRec(Node root, int key) {
+        if (root == null) {
+            root = new Node(key);
+            return root;
+        }
+        if (key < root.key)
+            root.left = insertRec(root.left, key);
+        else if (key > root.key)
+            root.right = insertRec(root.right, key);
+        return root;
+    }
+}
+            </pre>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>BST Animation</h2>
+            <div class="animation-container" id="bst-container" style="position: relative; height: 400px;">
+            </div>
+            <div class="controls">
+                <input type="number" id="bst-input" placeholder="Enter a number">
+                <button onclick="insertNode()">Insert</button>
+                <button class="reset" onclick="resetTree()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: BST in DSA -->
+        <section class="info-section">
+            <h2>What is a Binary Search Tree in DSA?</h2>
+            <p>A Binary Search Tree (BST) is a node-based binary tree data structure which has the following properties:
+                <br>• The left subtree of a node contains only nodes with keys lesser than the node’s key.
+                <br>• The right subtree of a node contains only nodes with keys greater than the node’s key.
+                <br>• The left and right subtree each must also be a binary search tree.
+            </p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity (Average):</strong> Search: O(log n), Insert: O(log n), Delete: O(log n).</p>
+            <p><strong>Time Complexity (Worst):</strong> Search: O(n), Insert: O(n), Delete: O(n).</p>
+            <p><strong>Space Complexity:</strong> O(n).</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About BST</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/watch?v=RC5VdTvAdVI" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const bstContainer = document.getElementById('bst-container');
+        let bstRoot = null;
+
+        function createNodeElement(value, x, y) {
+            const node = document.createElement('div');
+            node.classList.add('node');
+            node.innerText = value;
+            node.style.left = `${x}px`;
+            node.style.top = `${y}px`;
+            return node;
+        }
+
+        function createEdgeElement(x1, y1, x2, y2) {
+            const edge = document.createElement('div');
+            edge.classList.add('edge');
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            edge.style.width = `${dist}px`;
+            edge.style.left = `${x1 + 20}px`;
+            edge.style.top = `${y1 + 20}px`;
+            edge.style.transform = `rotate(${angle}deg)`;
+            return edge;
+        }
+
+        function drawTree() {
+            bstContainer.innerHTML = '';
+            if (bstRoot) {
+                drawNode(bstRoot);
+            }
+        }
+
+        function drawNode(node) {
+            if (!node) return;
+            bstContainer.appendChild(createNodeElement(node.key, node.x, node.y));
+            if (node.left) {
+                bstContainer.appendChild(createEdgeElement(node.x, node.y, node.left.x, node.left.y));
+                drawNode(node.left);
+            }
+            if (node.right) {
+                bstContainer.appendChild(createEdgeElement(node.x, node.y, node.right.x, node.right.y));
+                drawNode(node.right);
+            }
+        }
+
+        function insertNode() {
+            const value = parseInt(document.getElementById('bst-input').value);
+            if (isNaN(value)) return;
+
+            if (!bstRoot) {
+                bstRoot = { key: value, left: null, right: null, x: 200, y: 20 };
+            } else {
+                let current = bstRoot;
+                let parent;
+                while (current) {
+                    parent = current;
+                    if (value < current.key) {
+                        current = current.left;
+                    } else if (value > current.key) {
+                        current = current.right;
+                    } else {
+                        return; // No duplicates
+                    }
+                }
+                if (value < parent.key) {
+                    parent.left = { key: value, left: null, right: null, x: parent.x - 50, y: parent.y + 50 };
+                } else {
+                    parent.right = { key: value, left: null, right: null, x: parent.x + 50, y: parent.y + 50 };
+                }
+            }
+            drawTree();
+        }
+
+        function resetTree() {
+            bstRoot = null;
+            drawTree();
+        }
+
+        window.onload = resetTree;
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        .node {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+        }
+        .edge {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #ccc;
+            transform-origin: 0 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Graph Traversal (BFS) in Java</h2>
+            <pre class="code">
+import java.util.*;
+
+class Graph {
+    private int V;
+    private LinkedList<Integer> adj[];
+
+    Graph(int v) {
+        V = v;
+        adj = new LinkedList[v];
+        for (int i=0; i<v; ++i)
+            adj[i] = new LinkedList();
+    }
+
+    void addEdge(int v, int w) {
+        adj[v].add(w);
+    }
+
+    void BFS(int s) {
+        boolean visited[] = new boolean[V];
+        LinkedList<Integer> queue = new LinkedList<Integer>();
+        visited[s]=true;
+        queue.add(s);
+        while (queue.size() != 0) {
+            s = queue.poll();
+            System.out.print(s+" ");
+            Iterator<Integer> i = adj[s].listIterator();
+            while (i.hasNext()) {
+                int n = i.next();
+                if (!visited[n]) {
+                    visited[n] = true;
+                    queue.add(n);
+                }
+            }
+        }
+    }
+}
+            </pre>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>Graph BFS Animation</h2>
+            <div class="animation-container" id="graph-container" style="position: relative; height: 400px;">
+            </div>
+            <div class="controls">
+                <button onclick="startBfs()">Start BFS Traversal</button>
+                <button class="reset" onclick="resetGraph()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Graph in DSA -->
+        <section class="info-section">
+            <h2>What is a Graph in DSA?</h2>
+            <p>A Graph is a non-linear data structure consisting of a finite set of vertices (or nodes) and a set of edges connecting these vertices. Graphs are used to model relationships between objects and are widely used in computer science for tasks like network routing, social network analysis, and finding shortest paths.</p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity (BFS)</h2>
+            <p><strong>Time Complexity:</strong> O(V + E), where V is the number of vertices and E is the number of edges.</p>
+            <p><strong>Space Complexity:</strong> O(V) for storing the visited array and the queue.</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About Graph</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/playlist?list=PLFj4kIJmwGu3m30HfYDDufr3PZBfyngr0" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const graphContainer = document.getElementById('graph-container');
+        const nodes = [
+            { id: 0, x: 50, y: 50 }, { id: 1, x: 150, y: 50 },
+            { id: 2, x: 50, y: 150 }, { id: 3, x: 150, y: 150 },
+            { id: 4, x: 100, y: 250 }
+        ];
+        const edges = [
+            { from: 0, to: 1 }, { from: 0, to: 2 },
+            { from: 1, to: 3 }, { from: 2, to: 3 },
+            { from: 3, to: 4 }
+        ];
+        const adj = new Array(nodes.length).fill(0).map(() => []);
+        edges.forEach(edge => {
+            adj[edge.from].push(edge.to);
+            adj[edge.to].push(edge.from);
+        });
+
+        function drawGraph() {
+            graphContainer.innerHTML = '';
+            edges.forEach(edge => {
+                const node1 = nodes.find(n => n.id === edge.from);
+                const node2 = nodes.find(n => n.id === edge.to);
+                const line = document.createElement('div');
+                line.classList.add('edge');
+                const dx = node2.x - node1.x;
+                const dy = node2.y - node1.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                line.style.width = `${dist}px`;
+                line.style.left = `${node1.x + 20}px`;
+                line.style.top = `${node1.y + 20}px`;
+                line.style.transform = `rotate(${angle}deg)`;
+                graphContainer.appendChild(line);
+            });
+            nodes.forEach(node => {
+                const el = document.createElement('div');
+                el.classList.add('node');
+                el.id = `node-${node.id}`;
+                el.innerText = node.id;
+                el.style.left = `${node.x}px`;
+                el.style.top = `${node.y}px`;
+                graphContainer.appendChild(el);
+            });
+        }
+
+        async function startBfs() {
+            const visited = new Array(nodes.length).fill(false);
+            const queue = [0];
+            visited[0] = true;
+
+            while(queue.length > 0) {
+                const u = queue.shift();
+                document.getElementById(`node-${u}`).style.backgroundColor = 'red';
+                await new Promise(r => setTimeout(r, 500));
+
+                for(const v of adj[u]) {
+                    if(!visited[v]) {
+                        visited[v] = true;
+                        queue.push(v);
+                    }
+                }
+            }
+        }
+
+        function resetGraph() {
+            drawGraph();
+        }
+
+        window.onload = drawGraph;
+    </script>
+</body>
+</html>
