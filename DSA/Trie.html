@@ -25,6 +25,7 @@
             transform-origin: 0 0;
         }
     </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-okaidia.min.css" rel="stylesheet" />
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -45,7 +46,7 @@
         <!-- Section 1: Code Section -->
         <section class="code-section">
             <h2>Trie Code (Java)</h2>
-            <pre class="code">
+            <pre><code class="language-java">
 class TrieNode {
     TrieNode[] children = new TrieNode[26];
     boolean isEndOfWord;
@@ -171,5 +172,7 @@ class Trie {
 
         window.onload = drawTrie;
     </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
 </body>
 </html>

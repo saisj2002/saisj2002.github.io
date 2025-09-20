@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Sort Visualization</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="../index.html">DSA Concepts</a></li>
+            <li><a href="../about.html">About Me</a></li>
+            <li><a href="../github.html">GitHub</a></li>
+        </ul>
+
+        <div class="social-icons">
+            <a href="https://www.instagram.com/saijawake" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.snapchat.com" target="_blank"><i class="fab fa-snapchat"></i></a>
+            <a href="https://github.com/saisj2002" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sai-jawake" target="_blank"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Section 1: Code Section -->
+        <section class="code-section">
+            <h2>Quick Sort Code (Java)</h2>
+            <pre><code class="language-java">
+public class QuickSort {
+    void sort(int arr[], int low, int high) {
+        if (low < high) {
+            int pi = partition(arr, low, high);
+            sort(arr, low, pi - 1);
+            sort(arr, pi + 1, high);
+        }
+    }
+
+    int partition(int arr[], int low, int high) {
+        int pivot = arr[high];
+        int i = (low - 1);
+        for (int j = low; j < high; j++) {
+            if (arr[j] < pivot) {
+                i++;
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+        return i + 1;
+    }
+}
+            </pre>
+        </section>
+
+        <!-- Section 2: Animation -->
+        <section class="animation-section">
+            <h2>Quick Sort Animation</h2>
+            <div class="animation-container">
+                <div id="bars" class="container"></div>
+            </div>
+            <div class="controls">
+                <button onclick="startAnimation()">Start Quick Sort</button>
+                <button class="reset" onclick="resetBars()">Reset</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Quick Sort in DSA -->
+        <section class="info-section">
+            <h2>What is Quick Sort in DSA?</h2>
+            <p>Quick Sort is an efficient, comparison-based, in-place sorting algorithm. It follows the divide-and-conquer strategy. It works by picking an element as a pivot and partitioning the other elements into two sub-arrays, according to whether they are less than or greater than the pivot.</p>
+            <p>The sub-arrays are then sorted recursively. This process is repeated until the entire array is sorted.</p>
+        </section>
+
+        <!-- Section 4: Time and Space Complexity -->
+        <section class="complexity-section">
+            <h2>Time and Space Complexity</h2>
+            <p><strong>Time Complexity:</strong> Best: O(n log n), Average: O(n log n), Worst: O(n^2).</p>
+            <p><strong>Space Complexity:</strong> O(log n) for the recursion stack.</p>
+        </section>
+
+        <!-- Section 5: YouTube Video Link -->
+        <section class="youtube-section">
+            <h2>Learn More About Quick Sort</h2>
+            <div class="youtube-link">
+                <h4><a href="https://www.youtube.com/watch?v=Hoixgm4-P4M" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                    Watch on YouTube
+                </a></h4>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let array = [60, 20, 40, 70, 50, 10, 30];
+        const barsContainer = document.getElementById('bars');
+
+        function createBars() {
+            barsContainer.innerHTML = '';
+            barsContainer.style.display = 'flex';
+            barsContainer.style.alignItems = 'flex-end';
+            barsContainer.style.justifyContent = 'space-evenly';
+            barsContainer.style.height = '100%';
+
+            array.forEach((value, index) => {
+                const bar = document.createElement('div');
+                bar.classList.add('bar');
+                bar.style.height = `${value * 3}px`;
+                bar.innerText = value;
+                bar.style.color = "white";
+                barsContainer.appendChild(bar);
+            });
+        }
+
+        async function partition(arr, low, high) {
+            const bars = document.querySelectorAll('.bar');
+            let pivot = arr[high];
+            let i = low - 1;
+
+            bars[high].style.backgroundColor = 'blue'; // Pivot
+
+            for (let j = low; j < high; j++) {
+                bars[j].style.backgroundColor = 'yellow'; // Current element
+                await new Promise(resolve => setTimeout(resolve, 500));
+
+                if (arr[j] < pivot) {
+                    i++;
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                    updateBars();
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                }
+                bars[j].style.backgroundColor = '#e94560';
+            }
+
+            [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
+            updateBars();
+            bars[high].style.backgroundColor = '#e94560';
+            bars[i + 1].style.backgroundColor = 'green'; // Sorted pivot
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            return i + 1;
+        }
+
+        async function quickSort(arr, low, high) {
+            if (low < high) {
+                let pi = await partition(arr, low, high);
+                await quickSort(arr, low, pi - 1);
+                await quickSort(arr, pi + 1, high);
+            }
+        }
+
+        function updateBars() {
+            const bars = document.querySelectorAll('.bar');
+            array.forEach((value, index) => {
+                bars[index].style.height = `${value * 3}px`;
+                bars[index].innerText = value;
+            });
+        }
+
+        async function startAnimation() {
+            await quickSort(array, 0, array.length - 1);
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach(bar => bar.style.backgroundColor = 'green'); // All sorted
+        }
+
+        function resetBars() {
+            array = [60, 20, 40, 70, 50, 10, 30];
+            createBars();
+        }
+
+        window.onload = createBars;
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
